@@ -1,6 +1,7 @@
 package com.hzokbe.tasuku.controller;
 
 import com.hzokbe.tasuku.request.CreateTaskRequest;
+import com.hzokbe.tasuku.request.UpdateTaskRequest;
 import com.hzokbe.tasuku.response.TaskResponse;
 import com.hzokbe.tasuku.service.TaskService;
 import jakarta.ws.rs.*;
@@ -35,5 +36,12 @@ public class TaskController {
   @Produces(MediaType.APPLICATION_JSON)
   public TaskResponse getById(@PathParam("id") UUID id) {
     return service.getById(id);
+  }
+
+  @PUT
+  @Path("/{id}")
+  @Produces(MediaType.APPLICATION_JSON)
+  public TaskResponse update(@PathParam("id") UUID id, UpdateTaskRequest request) {
+    return service.update(id, request);
   }
 }

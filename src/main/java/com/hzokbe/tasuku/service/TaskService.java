@@ -3,6 +3,7 @@ package com.hzokbe.tasuku.service;
 import com.hzokbe.tasuku.exception.TaskNotFoundException;
 import com.hzokbe.tasuku.model.Task;
 import com.hzokbe.tasuku.request.CreateTaskRequest;
+import com.hzokbe.tasuku.request.UpdateTaskRequest;
 import com.hzokbe.tasuku.response.TaskResponse;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -32,6 +33,23 @@ public class TaskService {
     if (task == null) {
       throw new TaskNotFoundException();
     }
+
+    return new TaskResponse(task.id, task.title, task.description);
+  }
+
+  @Transactional
+  public TaskResponse update(UUID id, UpdateTaskRequest request) {
+    Task task = Task.findById(id);
+
+    if (task == null) {
+      throw new TaskNotFoundException();
+    }
+
+    task.title = request.title();
+
+    task.description = request.description();
+
+    task.persist();
 
     return new TaskResponse(task.id, task.title, task.description);
   }
