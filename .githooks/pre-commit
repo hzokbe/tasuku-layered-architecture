@@ -1,0 +1,5 @@
+#!/bin/sh
+
+mvn -q spotless:apply
+
+git add -u
