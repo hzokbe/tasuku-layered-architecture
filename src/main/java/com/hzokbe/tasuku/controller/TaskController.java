@@ -7,6 +7,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import java.util.List;
+import java.util.UUID;
 
 @Path("/tasks")
 public class TaskController {
@@ -27,5 +28,12 @@ public class TaskController {
   @Produces(MediaType.APPLICATION_JSON)
   public List<TaskResponse> getAll() {
     return service.getAll();
+  }
+
+  @GET
+  @Path("/{id}")
+  @Produces(MediaType.APPLICATION_JSON)
+  public TaskResponse getById(@PathParam("id") UUID id) {
+    return service.getById(id);
   }
 }
