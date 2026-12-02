@@ -5,6 +5,7 @@ import com.hzokbe.tasuku.request.CreateTaskRequest;
 import com.hzokbe.tasuku.response.TaskResponse;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
+import java.util.List;
 
 @ApplicationScoped
 public class TaskService {
@@ -15,5 +16,11 @@ public class TaskService {
     task.persist();
 
     return new TaskResponse(task.id, task.title, task.description);
+  }
+
+  public List<TaskResponse> getAll() {
+    List<Task> tasks = Task.listAll();
+
+    return tasks.stream().map(t -> new TaskResponse(t.id, t.title, t.description)).toList();
   }
 }

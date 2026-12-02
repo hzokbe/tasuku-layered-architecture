@@ -1,13 +1,12 @@
 package com.hzokbe.tasuku.controller;
 
 import com.hzokbe.tasuku.request.CreateTaskRequest;
+import com.hzokbe.tasuku.response.TaskResponse;
 import com.hzokbe.tasuku.service.TaskService;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import java.util.List;
 
 @Path("/tasks")
 public class TaskController {
@@ -22,5 +21,11 @@ public class TaskController {
   @Produces(MediaType.APPLICATION_JSON)
   public Response create(CreateTaskRequest request) {
     return Response.status(Response.Status.OK).entity(service.create(request)).build();
+  }
+
+  @GET
+  @Produces(MediaType.APPLICATION_JSON)
+  public List<TaskResponse> getAll() {
+    return service.getAll();
   }
 }
