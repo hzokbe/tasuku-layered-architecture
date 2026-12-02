@@ -44,4 +44,12 @@ public class TaskController {
   public TaskResponse update(@PathParam("id") UUID id, UpdateTaskRequest request) {
     return service.update(id, request);
   }
+
+  @DELETE
+  @Path("/{id}")
+  public Response delete(@PathParam("id") UUID id) {
+    service.delete(id);
+
+    return Response.status(Response.Status.NO_CONTENT).build();
+  }
 }

@@ -53,4 +53,15 @@ public class TaskService {
 
     return new TaskResponse(task.id, task.title, task.description);
   }
+
+  @Transactional
+  public void delete(UUID id) {
+    Task task = Task.findById(id);
+
+    if (task == null) {
+      throw new TaskNotFoundException();
+    }
+
+    task.delete();
+  }
 }
